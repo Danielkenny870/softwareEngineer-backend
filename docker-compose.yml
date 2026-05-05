@@ -1,0 +1,21 @@
+services:
+  db:
+    container_name: Software-Engineer-container
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: Cozatech
+      POSTGRES_PASSWORD: 20828210aB
+      PGDATA: /data/postgres
+    volumes:
+      - db:/data/postgres
+    ports:
+      - "5323:5432"
+    networks:
+      - db
+    restart: unless-stopped
+
+networks:
+  db:
+    driver: bridge
+volumes:
+  db:
